@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Калькулятор покупки</title>
+</head>
+<body>
+    <h1>Калькулятор покупки</h1>
+
+    <p>Сколько у тебя денег?</p>
+    <input id="money" type="number">
+
+    <p>Какая стоимость товара?</p>
+    <input id="price" type="number">
+
+    <p>Какое количество товара берёшь?</p>
+    <input id="quantity" type="number">
+
+    <br><br>
+    <button onclick="calculate()">Посчитать</button>
+
+    <p id="result"></p>
+
+    <script>
+        function calculate() {
+            let money = Number(document.getElementById("money").value);
+            let price = Number(document.getElementById("price").value);
+            let quantity = Number(document.getElementById("quantity").value);
+
+            let finalPrice = price * quantity;
+            let newMoney = money - finalPrice;
+            let dismissed = finalPrice - money;
+
+            let result = "";
+
+            if (price <= 0) {
+                result = "ОШИБКА, цена товара должна быть больше нуля";
+            } else if (quantity <= 0) {
+                result = "ОШИБКА, количество должно быть больше нуля";
+            } else {
+                if (money < finalPrice) {
+                    result = "Недостаточно средств, не хватает: " + dismissed;
+                } else {
+                    result = "Тебе хватает, остаток: " + newMoney + "<br>";
+
+                    if (newMoney > 1000) {
+                        result += "Ещё погуляем";
+                    } else if (newMoney >= 100 && newMoney <= 1000) {
+                        result += "Ещё немного и нищий";
+                    } else if (newMoney < 100) {
+                        result += "Ну всё, нищий";
+                    }
+                }
+            }
+
+            document.getElementById("result").innerHTML = result;
+        }
+    </script>
+</body>
+</html>
